@@ -8,6 +8,11 @@ All notable changes to Barcola are recorded here. The format is based on [Keep a
 
 - An interactive results explorer, `docs/index.html`: one static page that filters the summary tables and charts by universe, period and metric. `scripts/build_explorer.py` generates it from the committed results, and a test fails if it is out of date. It holds summary statistics only, no prices.
 
+### Changed
+
+- The README now opens with a four-line summary: what the project is, what the study found, the engineering checks, and how it was built.
+- Updated the GitHub Actions CI uses, each still pinned to a full commit SHA: `actions/checkout` 4.4.0 → 7.0.1, `actions/setup-python` 5.6.0 → 7.1.0, `actions/upload-artifact` 4.6.2 → 7.0.2 and `github/codeql-action/upload-sarif` 4.39.0 → 4.39.1.
+
 ### Removed
 
 - Dependabot. The pinned GitHub Action versions are now updated by hand.
