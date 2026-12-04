@@ -4,6 +4,8 @@ All notable changes to Barcola are recorded here. The format is based on [Keep a
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-04
+
 ### Added
 
 - An interactive results explorer, `docs/index.html`: one static page that filters the summary tables and charts by universe, period and metric. `scripts/build_explorer.py` generates it from the committed results, and a test fails if it is out of date. It holds summary statistics only, no prices.
@@ -11,7 +13,6 @@ All notable changes to Barcola are recorded here. The format is based on [Keep a
 ### Changed
 
 - The README now opens with a four-line summary: what the project is, what the study found, the engineering checks, and how it was built.
-- Updated the GitHub Actions CI uses, each still pinned to a full commit SHA: `actions/checkout` 4.4.0 → 7.0.1, `actions/setup-python` 5.6.0 → 7.1.0, `actions/upload-artifact` 4.6.2 → 7.0.2 and `github/codeql-action/upload-sarif` 4.39.0 → 4.39.1.
 
 ### Removed
 
@@ -67,7 +68,8 @@ There was no deprecation release first: Barcola has no known downstream users, a
 - Phase 7: Pre-registered test on fresh 2025–2026 data
 - Phase 8: Release polish: MIT license, stricter CI (warnings as errors, sanitizers, formatting, lint, coverage), v1.0
 
-[Unreleased]: https://github.com/Jdaniel98/Barcola/compare/v2.0.1...HEAD
+[Unreleased]: https://github.com/Jdaniel98/Barcola/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/Jdaniel98/Barcola/compare/v2.0.1...v2.1.0
 [2.0.1]: https://github.com/Jdaniel98/Barcola/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/Jdaniel98/Barcola/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/Jdaniel98/Barcola/releases/tag/v1.0.0
