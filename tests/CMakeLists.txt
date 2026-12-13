@@ -78,6 +78,10 @@ if(Python3_Interpreter_FOUND)
     add_test(NAME test_compare_golden
              COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_CURRENT_SOURCE_DIR}/test_compare_golden.py)
 
+    # The Tiingo downloader, offline: a fake curl and a dummy token
+    add_test(NAME test_fetch_market_data
+             COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_CURRENT_SOURCE_DIR}/test_fetch_market_data.py)
+
     # docs/index.html is generated from results/ and must be rebuilt when they change
     add_test(NAME test_explorer_up_to_date
              COMMAND ${Python3_EXECUTABLE} -I ${PROJECT_SOURCE_DIR}/scripts/build_explorer.py

@@ -4,6 +4,16 @@ All notable changes to Barcola are recorded here. The format is based on [Keep a
 
 ## [Unreleased]
 
+### Security
+
+- `fetch_market_data.sh` no longer prints raw Tiingo responses. Errors show only a short excerpt of Tiingo's JSON message, with the token removed, so an HTML error page or a response that echoes the token can't reach the terminal or a log.
+- The script tells a rejected token, a used-up request allowance and an outage apart, decides from the HTTP status before the message, and checks the token test's JSON `message` field instead of searching the raw body. A used-up allowance stops the run with exit status 3; bad arguments now exit with 2.
+- Symbols must look like tickers (letters, digits and dashes) before they become part of a request path or a file name.
+- curl is limited to HTTPS with TLS 1.2 or later and a two-minute timeout, and child processes no longer inherit the token.
+- An interrupt or termination now removes the temporary response file too.
+- `tests/test_fetch_market_data.py` checks the downloader offline with a fake curl and a dummy token, including under `/bin/bash` when it differs (bash 3.2 on macOS).
+- SECURITY.md explains how the token is handled, how to replace one that may have leaked, and how to supply one to unattended runs.
+
 ### Fixed
 
 - The holding-period tables in the study report counted a trade as a win when its price rose, while the main statistics counted a win only when the trade made money after commissions. A price rise smaller than the two commissions was a win in one report and a loss in the other. Both now use `isWinningTrade()` (`pnl > 0`), and the tables' "Average return" column is now "Average net return". Equity curves, summary metrics, parameter grids and charts are unchanged.
