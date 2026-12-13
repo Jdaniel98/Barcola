@@ -76,12 +76,14 @@ The result is not an artifact of picking one parameter set:
 
 **2. Dips that don't recover quickly turn into large losses.** Grouping trades by how long they were held:
 
-| Held | In-sample trades | Win rate | Avg return | Out-of-sample trades | Win rate | Avg return |
+| Held | In-sample trades | Win rate | Avg net return | Out-of-sample trades | Win rate | Avg net return |
 |---|---:|---:|---:|---:|---:|---:|
-| 0–14 days | 64 | 100.0% | +3.6% | 49 | 93.9% | +5.6% |
-| 15–30 days | 72 | 79.2% | +1.9% | 42 | 71.4% | +2.1% |
-| 31–60 days | 18 | 33.3% | −1.7% | 26 | 7.7% | −5.1% |
-| 61+ days | 2 | 0.0% | −17.0% | 2 | 0.0% | −21.4% |
+| 0–14 days | 64 | 100.0% | +3.4% | 49 | 93.9% | +5.4% |
+| 15–30 days | 72 | 76.4% | +1.7% | 42 | 71.4% | +1.8% |
+| 31–60 days | 18 | 33.3% | −1.9% | 26 | 7.7% | −5.3% |
+| 61+ days | 2 | 0.0% | −17.2% | 2 | 0.0% | −21.6% |
+
+*A win is a trade that made money after both commissions; returns are net of commissions.*
 
 The strategy only exits when the price rises back above its average, so a dip that turns into a sustained decline is held all the way down. Five of the eight worst out-of-sample trades were held through the COVID crash of March 2020, four of them bought in the last week of February. The worst was XOM, bought in January 2020 and sold in April for a 38% loss. Out of sample there were more slow trades, and they were worse. That is why the drawdowns grew.
 

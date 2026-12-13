@@ -80,21 +80,21 @@ Out-of-sample, 32 of 32 parameter sets have a positive mean Sharpe and 0 beat bu
 
 ### Trades by holding period, in-sample
 
-| Held | Trades | Win rate | Average return |
+| Held | Trades | Win rate | Average net return |
 |---|---:|---:|---:|
-| 0-14 days | 117 | 99.1% | 4.7% |
-| 15-30 days | 258 | 82.6% | 2.5% |
-| 31-60 days | 73 | 23.3% | -2.9% |
-| 61+ days | 7 | 0.0% | -7.5% |
+| 0-14 days | 117 | 99.1% | 4.5% |
+| 15-30 days | 258 | 80.2% | 2.3% |
+| 31-60 days | 73 | 21.9% | -3.1% |
+| 61+ days | 7 | 0.0% | -7.6% |
 
 ### Trades by holding period, out-of-sample
 
-| Held | Trades | Win rate | Average return |
+| Held | Trades | Win rate | Average net return |
 |---|---:|---:|---:|
-| 0-14 days | 99 | 99.0% | 7.2% |
-| 15-30 days | 151 | 83.4% | 2.7% |
-| 31-60 days | 92 | 30.4% | -4.7% |
-| 61+ days | 14 | 0.0% | -17.0% |
+| 0-14 days | 99 | 99.0% | 7.0% |
+| 15-30 days | 151 | 82.1% | 2.5% |
+| 31-60 days | 92 | 27.2% | -4.9% |
+| 61+ days | 14 | 0.0% | -17.2% |
 
 ## MACrossover
 
@@ -174,21 +174,21 @@ Out-of-sample, 8 of 8 parameter sets have a positive mean Sharpe and 0 beat buy-
 
 ### Trades by holding period, in-sample
 
-| Held | Trades | Win rate | Average return |
+| Held | Trades | Win rate | Average net return |
 |---|---:|---:|---:|
-| 0-14 days | 7 | 28.6% | -2.7% |
-| 15-30 days | 5 | 0.0% | -4.8% |
-| 31-60 days | 13 | 23.1% | -7.5% |
-| 61+ days | 126 | 59.5% | 13.3% |
+| 0-14 days | 7 | 14.3% | -2.9% |
+| 15-30 days | 5 | 0.0% | -5.0% |
+| 31-60 days | 13 | 23.1% | -7.7% |
+| 61+ days | 126 | 59.5% | 13.0% |
 
 ### Trades by holding period, out-of-sample
 
-| Held | Trades | Win rate | Average return |
+| Held | Trades | Win rate | Average net return |
 |---|---:|---:|---:|
-| 0-14 days | 2 | 0.0% | -6.4% |
-| 15-30 days | 8 | 0.0% | -7.3% |
-| 31-60 days | 8 | 12.5% | -15.7% |
-| 61+ days | 112 | 46.4% | 10.8% |
+| 0-14 days | 2 | 0.0% | -6.6% |
+| 15-30 days | 8 | 0.0% | -7.5% |
+| 31-60 days | 8 | 12.5% | -15.8% |
+| 61+ days | 112 | 46.4% | 10.6% |
 
 ## Comparison
 

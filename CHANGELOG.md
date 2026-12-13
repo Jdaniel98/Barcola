@@ -8,6 +8,8 @@ All notable changes to Barcola are recorded here. The format is based on [Keep a
 
 - The holding-period tables in the study report counted a trade as a win when its price rose, while the main statistics counted a win only when the trade made money after commissions. A price rise smaller than the two commissions was a win in one report and a loss in the other. Both now use `isWinningTrade()` (`pnl > 0`), and the tables' "Average return" column is now "Average net return". Equity curves, summary metrics, parameter grids and charts are unchanged.
 
+  Rerunning both universes on the real data changed only the holding-period tables in `results/study_output.md` and `results/dow30/study_output.md`: average returns fall by about 0.2 points, and six win rates fall (the largest from 28.6% to 14.3%, one trade of seven). Before the change, the same rerun on Linux x86-64 reproduced every published results file byte for byte. The tables in the Phase 3 and Phase 4 write-ups and the results explorer are updated; none of their conclusions change.
+
 ### Added
 
 - `Trade::netReturn`: pnl divided by the entry cost including the entry commission. `Trade::returnPct` is unchanged and is now documented as the price return, before commissions.

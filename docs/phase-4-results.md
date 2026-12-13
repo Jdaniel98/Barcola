@@ -67,14 +67,14 @@ For comparison, the chosen mean-reversion set ranked 7th of 32 and none of its 3
 
 **2. The two strategies make money in opposite ways.**
 
-| Held | MR trades | MR win rate | MR avg return | MA trades | MA win rate | MA avg return |
+| Held | MR trades | MR win rate | MR avg net return | MA trades | MA win rate | MA avg net return |
 |---|---:|---:|---:|---:|---:|---:|
-| 0–14 days | 49 | 93.9% | +5.6% | 4 | 0.0% | −2.4% |
-| 15–30 days | 42 | 71.4% | +2.1% | 2 | 0.0% | −4.0% |
-| 31–60 days | 26 | 7.7% | −5.1% | 1 | 0.0% | −13.0% |
-| 61+ days | 2 | 0.0% | −21.4% | 20 | 60.0% | +32.0% |
+| 0–14 days | 49 | 93.9% | +5.4% | 4 | 0.0% | −2.6% |
+| 15–30 days | 42 | 71.4% | +1.8% | 2 | 0.0% | −4.2% |
+| 31–60 days | 26 | 7.7% | −5.3% | 1 | 0.0% | −13.2% |
+| 61+ days | 2 | 0.0% | −21.6% | 20 | 60.0% | +31.7% |
 
-*(Out-of-sample trades. In-sample shows the same pattern.)*
+*(Out-of-sample trades. In-sample shows the same pattern. Wins and returns are net of commissions.)*
 
 Mean reversion wins often and small, and its rare long trades are its big losses. The crossover loses on every short trade, which are false signals that reverse within weeks, and makes all its money on a few long trends. Each strategy's weakness is the other's strength.
 
