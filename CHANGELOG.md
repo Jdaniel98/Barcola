@@ -4,6 +4,16 @@ All notable changes to Barcola are recorded here. The format is based on [Keep a
 
 ## [Unreleased]
 
+### Fixed
+
+- The holding-period tables in the study report counted a trade as a win when its price rose, while the main statistics counted a win only when the trade made money after commissions. A price rise smaller than the two commissions was a win in one report and a loss in the other. Both now use `isWinningTrade()` (`pnl > 0`), and the tables' "Average return" column is now "Average net return". Equity curves, summary metrics, parameter grids and charts are unchanged.
+
+### Added
+
+- `Trade::netReturn`: pnl divided by the entry cost including the entry commission. `Trade::returnPct` is unchanged and is now documented as the price return, before commissions.
+- `trades.csv` has a `net_return` column, and its `return` column is renamed `price_return`.
+- Regression tests for a trade whose price gain falls short of its commissions, and for a break-even trade.
+
 ## [2.1.0] - 2026-12-04
 
 ### Added

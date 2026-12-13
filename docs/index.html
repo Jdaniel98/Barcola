@@ -334,7 +334,7 @@ function symbols(U, rows) {
   if (h) {
     $('hold-title').textContent = `${ST[s].name}: trades by how long they were held`;
     $('hold-sub').textContent = s === 'MeanReversion' ? 'Dips that recover quickly nearly always win. The strategy never cuts a loss, so the trades still open after a month are mostly losers.' : 'Trend following loses small on the trades it exits early and earns on the few it holds for months.';
-    $('hold-table').innerHTML = '<thead><tr><th>Held</th><th>Trades</th><th>Win rate</th><th>Average return</th></tr></thead><tbody>' + h.map(r => `<tr><td>${r.held.replace('-', '–')}</td><td>${r.trades}</td><td>${fPct(r.win)}</td><td>${fPct(r.avg)}</td></tr>`).join('') + '</tbody>';
+    $('hold-table').innerHTML = '<thead><tr><th>Held</th><th>Trades</th><th>Win rate</th><th>Average net return</th></tr></thead><tbody>' + h.map(r => `<tr><td>${r.held.replace('-', '–')}</td><td>${r.trades}</td><td>${fPct(r.win)}</td><td>${fPct(r.avg)}</td></tr>`).join('') + '</tbody>';
   }
 }
 
