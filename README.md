@@ -6,7 +6,7 @@
 
 - **What:** a backtesting toolkit written from scratch in C++17, and a study run with it.
 - **Finding:** buying dips and following trends both trailed buy-and-hold after costs: out of sample, on 29 Dow stocks picked without hindsight, and in a pre-registered test on 2025–2026 data.
-- **Engineering:** 214 tests, warnings as errors, AddressSanitizer and UndefinedBehaviorSanitizer, a fuzz target, 91% line coverage, and golden outputs checked on Linux and macOS in CI.
+- **Engineering:** 257 tests, warnings as errors, AddressSanitizer and UndefinedBehaviorSanitizer, a fuzz target, 94% line coverage, and golden outputs checked on Linux and macOS in CI.
 
 A quantitative trading toolkit written from scratch in C++17, used to answer one question: **do two classic trading strategies, buying sharp dips and following trends, beat simply holding the stock?**
 
@@ -193,8 +193,8 @@ CSV columns are matched by header name (`Date`, `Open`, `High`, `Low`, `Close`).
 
 ## Engineering
 
-- **214 tests in 20 programs** (Google Test), run in CI on Ubuntu and macOS. Every bug fix comes with a regression test.
-- **Strict checks on every push.** Any compiler warning fails the build (`-Wall -Wextra -Wpedantic -Wshadow -Wconversion`). CI also runs the tests under AddressSanitizer and UndefinedBehaviorSanitizer, checks formatting (clang-format) and lint (a focused clang-tidy set), and measures coverage: the tests run 91% of the lines in the library and strategies.
+- **257 tests in 23 programs** (Google Test), run in CI on Ubuntu and macOS. Every bug fix comes with a regression test.
+- **Strict checks on every push.** Any compiler warning fails the build (`-Wall -Wextra -Wpedantic -Wshadow -Wconversion`). CI also runs the tests under AddressSanitizer and UndefinedBehaviorSanitizer, checks formatting (clang-format) and lint (a focused clang-tidy set), and measures coverage: the tests run 94% of the lines in the library and strategies.
 - **Known-value tests for the math.** RSI, correlation, volatility, drawdown, annualized return, Bollinger Bands and the backtest's fills and sizing are checked against hand-calculated or independently computed values.
 - **Built to avoid backtest traps.** Strategies cannot see future bars, fills happen the next day, costs apply to every trade, and the engine, not the strategy, is the record of what is held.
 - **Reproducible across platforms.** Builds use `-ffp-contract=off`, and CI runs a synthetic golden study on Linux and macOS and checks that every trade and figure matches. One exception: CAGR and Calmar use the platform's `pow()`, which can differ in the last digit. The Monte Carlo simulation and the bootstrap use a fixed seed and raw `mt19937` output, so their random draws are the same everywhere.
