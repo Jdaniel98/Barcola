@@ -22,8 +22,15 @@ struct Trade {
     std::string entryDate;
     std::string exitDate;
     double shares = 0.0;
+    // Money made or lost after slippage and both commissions. pnl > 0 is the one definition of
+    // a winning trade; isWinningTrade() in performance.h applies it.
     double pnl = 0.0;
+    // Price return: exit fill over entry fill, minus one. The fills include slippage but not
+    // commissions, so a trade can have a positive price return and still lose money.
     double returnPct = 0.0;
+    // Net return: pnl divided by the entry cost (shares times the entry fill, plus the entry
+    // commission). Always has the same sign as pnl.
+    double netReturn = 0.0;
 };
 
 // Read-only view of the bars a strategy is allowed to see: every bar up to and including the

@@ -91,6 +91,8 @@ BacktestResult BacktestEngine::run(Strategy& strategy, const PriceHistory& data)
         trade.pnl = (execPrice - holding.entryPrice) * holding.shares - holding.entryCommission -
                     commission;
         trade.returnPct = (execPrice - holding.entryPrice) / holding.entryPrice;
+        trade.netReturn =
+            trade.pnl / (holding.entryPrice * holding.shares + holding.entryCommission);
         result.trades.push_back(trade);
 
         holding = {};

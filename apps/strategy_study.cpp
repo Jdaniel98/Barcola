@@ -155,7 +155,7 @@ void printComparison(const std::string& title, const std::string& prefix,
 }
 
 // Trade outcomes grouped by how long the position was held (calendar days), pooled
-// across symbols.
+// across symbols. Wins and returns are net of commissions, as in the main statistics.
 void printHoldingPeriods(const std::string& title, const std::vector<Row>& rows) {
     struct Bucket {
         const char* label;
@@ -169,7 +169,7 @@ void printHoldingPeriods(const std::string& title, const std::vector<Row>& rows)
                               {"61+ days", 61, 1e9}};
 
     std::cout << "\n### Trades by holding period, " << title << "\n\n"
-              << "| Held | Trades | Win rate | Average return |\n|---|---:|---:|---:|\n";
+              << "| Held | Trades | Win rate | Average net return |\n|---|---:|---:|---:|\n";
     for (const auto& bucket : buckets) {
         size_t count = 0;
         size_t wins = 0;
@@ -183,10 +183,10 @@ void printHoldingPeriods(const std::string& title, const std::vector<Row>& rows)
                     continue;
                 }
                 ++count;
-                if (trade.returnPct > 0.0) {
+                if (isWinningTrade(trade)) {
                     ++wins;
                 }
-                returnSum += trade.returnPct;
+                returnSum += trade.netReturn;
             }
         }
         if (count == 0) {
@@ -729,7 +729,7 @@ int main(int argc, char* argv[]) {
 
         std::ofstream trades = openOutput(resultsDir / "trades.csv");
         trades << "window,strategy,symbol,entry_date,exit_date,entry_price,exit_price,shares,"
-                  "pnl,return\n";
+                  "pnl,price_return,net_return\n";
         for (const auto& r : results) {
             for (const auto* rows : {&r.inSample, &r.outOfSample}) {
                 for (const auto& row : *rows) {
@@ -737,7 +737,7 @@ int main(int argc, char* argv[]) {
                         trades << row.window << "," << row.strategy << "," << t.symbol << ","
                                << t.entryDate << "," << t.exitDate << "," << t.entryPrice << ","
                                << t.exitPrice << "," << t.shares << "," << t.pnl << ","
-                               << t.returnPct << "\n";
+                               << t.returnPct << "," << t.netReturn << "\n";
                     }
                 }
             }

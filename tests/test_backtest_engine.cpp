@@ -147,6 +147,59 @@ TEST(BacktestEngineTest, SingleRoundTrip_FillsAtNextOpen) {
     EXPECT_GT(result.trades[0].pnl, 0.0);
 }
 
+TEST(BacktestEngineTest, PriceGainBelowCommissions_IsALoss) {
+    // Regression: the holding-period report counted a trade as a win when its price rose, while
+    // the main statistics counted wins after commissions. Here the price rises 16.7% (12 to 14),
+    // but 10% commission on each side costs more than that, so the trade loses money.
+    PriceHistory data("TEST");
+    data.loadFromCsv(dataDir() + "/monotonic_up.csv");
+
+    BacktestConfig config = frictionlessConfig();
+    config.commissionRate = 0.10;
+    BacktestEngine engine(config);
+
+    BuySellFixedStrategy strategy;
+    const BacktestResult result = engine.run(strategy, data);
+
+    ASSERT_EQ(result.totalTrades, 1u);
+    const Trade& trade = result.trades[0];
+    EXPECT_DOUBLE_EQ(trade.entryPrice, 12.0);
+    EXPECT_DOUBLE_EQ(trade.exitPrice, 14.0);
+    EXPECT_GT(trade.shares, 0.0);
+
+    // The price return ignores commissions; pnl and the net return include both of them
+    EXPECT_NEAR(trade.returnPct, 2.0 / 12.0, 1e-12);
+    const double entryValue = 12.0 * trade.shares;
+    const double exitValue = 14.0 * trade.shares;
+    const double expectedPnl = exitValue - entryValue - 0.10 * entryValue - 0.10 * exitValue;
+    EXPECT_NEAR(trade.pnl, expectedPnl, 1e-6);
+    EXPECT_LT(trade.pnl, 0.0);
+    EXPECT_NEAR(trade.netReturn, expectedPnl / (entryValue + 0.10 * entryValue), 1e-12);
+    EXPECT_LT(trade.netReturn, 0.0);
+
+    // Every report that counts wins calls it a loss
+    EXPECT_FALSE(isWinningTrade(trade));
+    EXPECT_DOUBLE_EQ(result.winRate, 0.0);
+
+    // With no interest on cash, the account ends exactly pnl away from where it started
+    EXPECT_NEAR(result.equityCurve.back(), config.initialCapital + trade.pnl, 1e-6);
+}
+
+TEST(BacktestEngineTest, NetReturnMatchesPnlWithoutCommissions) {
+    PriceHistory data("TEST");
+    data.loadFromCsv(dataDir() + "/monotonic_up.csv");
+
+    BacktestEngine engine(frictionlessConfig());
+    BuySellFixedStrategy strategy;
+    const BacktestResult result = engine.run(strategy, data);
+
+    ASSERT_EQ(result.totalTrades, 1u);
+    const Trade& trade = result.trades[0];
+    // With no costs, the net return equals the price return and the trade is a win
+    EXPECT_NEAR(trade.netReturn, trade.returnPct, 1e-12);
+    EXPECT_TRUE(isWinningTrade(trade));
+}
+
 TEST(BacktestEngineTest, SameCloseFill_UsesSignalBarClose) {
     PriceHistory data("TEST");
     data.loadFromCsv(dataDir() + "/monotonic_up.csv");

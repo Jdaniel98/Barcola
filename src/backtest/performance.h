@@ -41,6 +41,12 @@ struct TradeStatistics {
 
 [[nodiscard]] double calculateCalmarRatio(const std::vector<double>& equityCurve);
 
+// A trade wins when it makes money after slippage and both commissions (pnl > 0). Every report
+// that counts wins uses this, so a price rise smaller than the commissions counts as a loss.
+[[nodiscard]] inline bool isWinningTrade(const Trade& trade) {
+    return trade.pnl > 0.0;
+}
+
 [[nodiscard]] TradeStatistics analyzeTradeHistory(const std::vector<Trade>& trades);
 
 }  // namespace barcola

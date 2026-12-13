@@ -143,6 +143,28 @@ TEST(PerformanceTest, TradeStats_AllWinners_InfiniteProfitFactor) {
     EXPECT_GT(stats.profitFactor, 0.0);
 }
 
+TEST(PerformanceTest, TradeStats_PriceGainButNetLoss_IsALoss) {
+    // A positive price return with a negative pnl (gain smaller than commissions) is a loss
+    Trade trade;
+    trade.returnPct = 0.001;
+    trade.pnl = -95.47;
+    trade.netReturn = -0.001;
+    EXPECT_FALSE(isWinningTrade(trade));
+
+    const auto stats = analyzeTradeHistory({trade});
+    EXPECT_EQ(stats.winningTrades, 0u);
+    EXPECT_EQ(stats.losingTrades, 1u);
+}
+
+TEST(PerformanceTest, TradeStats_BreakEvenIsNotAWin) {
+    Trade trade;
+    trade.pnl = 0.0;
+    EXPECT_FALSE(isWinningTrade(trade));
+    const auto stats = analyzeTradeHistory({trade});
+    EXPECT_EQ(stats.winningTrades, 0u);
+    EXPECT_EQ(stats.losingTrades, 0u);
+}
+
 // --- Annualized return ---
 
 TEST(PerformanceTest, AnnualizeReturn_TwoYears) {

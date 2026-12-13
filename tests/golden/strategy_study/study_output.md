@@ -34,20 +34,20 @@ Out-of-sample, 32 of 32 parameter sets have a positive mean Sharpe and 0 beat bu
 
 ### Trades by holding period, in-sample
 
-| Held | Trades | Win rate | Average return |
+| Held | Trades | Win rate | Average net return |
 |---|---:|---:|---:|
-| 0-14 days | 27 | 100.0% | 4.1% |
-| 15-30 days | 29 | 62.1% | 1.8% |
-| 31-60 days | 15 | 13.3% | -5.6% |
+| 0-14 days | 27 | 100.0% | 3.9% |
+| 15-30 days | 29 | 62.1% | 1.6% |
+| 31-60 days | 15 | 13.3% | -5.8% |
 
 ### Trades by holding period, out-of-sample
 
-| Held | Trades | Win rate | Average return |
+| Held | Trades | Win rate | Average net return |
 |---|---:|---:|---:|
-| 0-14 days | 20 | 100.0% | 3.7% |
-| 15-30 days | 17 | 58.8% | 0.8% |
-| 31-60 days | 5 | 0.0% | -4.7% |
-| 61+ days | 3 | 0.0% | -14.2% |
+| 0-14 days | 20 | 95.0% | 3.5% |
+| 15-30 days | 17 | 58.8% | 0.6% |
+| 31-60 days | 5 | 0.0% | -4.9% |
+| 61+ days | 3 | 0.0% | -14.4% |
 
 ## MACrossover
 
@@ -81,21 +81,21 @@ Out-of-sample, 8 of 8 parameter sets have a positive mean Sharpe and 0 beat buy-
 
 ### Trades by holding period, in-sample
 
-| Held | Trades | Win rate | Average return |
+| Held | Trades | Win rate | Average net return |
 |---|---:|---:|---:|
-| 0-14 days | 9 | 11.1% | -2.7% |
-| 15-30 days | 2 | 0.0% | -5.8% |
-| 31-60 days | 15 | 6.7% | -7.7% |
-| 61+ days | 38 | 71.1% | 9.7% |
+| 0-14 days | 9 | 11.1% | -2.9% |
+| 15-30 days | 2 | 0.0% | -6.0% |
+| 31-60 days | 15 | 6.7% | -7.9% |
+| 61+ days | 38 | 71.1% | 9.5% |
 
 ### Trades by holding period, out-of-sample
 
-| Held | Trades | Win rate | Average return |
+| Held | Trades | Win rate | Average net return |
 |---|---:|---:|---:|
-| 0-14 days | 5 | 20.0% | -2.2% |
-| 15-30 days | 8 | 0.0% | -6.3% |
-| 31-60 days | 3 | 0.0% | -4.2% |
-| 61+ days | 42 | 64.3% | 5.9% |
+| 0-14 days | 5 | 20.0% | -2.4% |
+| 15-30 days | 8 | 0.0% | -6.5% |
+| 31-60 days | 3 | 0.0% | -4.4% |
+| 61+ days | 42 | 59.5% | 5.7% |
 
 ## Comparison
 

@@ -168,7 +168,7 @@ TradeStatistics analyzeTradeHistory(const std::vector<Trade>& trades) {
     double totalHoldDays = 0.0;
 
     for (const auto& trade : trades) {
-        if (trade.pnl > 0.0) {
+        if (isWinningTrade(trade)) {
             stats.winningTrades++;
             totalWin += trade.pnl;
         } else if (trade.pnl < 0.0) {
